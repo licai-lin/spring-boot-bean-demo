@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Scope;
 
 import com.example.bean_demo.beans.Vehicle;
+import com.example.bean_demo.beans.Vehicle2;
 
 // This annotation tells Spring that this class contains bean definitions.
 @Configuration
@@ -22,7 +23,8 @@ public class ApplicationConfig {
     // reuses the returned Vehicle.
     // Vehicle vehicle = context.getBean("bean_vehicle", Vehicle.class);
     //
-    // @Primary makes bean_vehicle the default for a lookup of a single Vehicle by type.
+    // @Primary makes bean_vehicle the default for a lookup of a single Vehicle by
+    // type.
     // For example, context.getBean(Vehicle.class) returns bean_vehicle when both
     // bean_vehicle and prototype_vehicle match.
     //
@@ -66,5 +68,11 @@ public class ApplicationConfig {
     @Bean
     Integer get_lucky_number() {
         return 18;
+    }
+
+    @Bean
+    @Primary
+    Vehicle2 bean_vehicle_2() {
+        return new Vehicle2();
     }
 }
