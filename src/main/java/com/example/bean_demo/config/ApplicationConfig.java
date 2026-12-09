@@ -1,11 +1,14 @@
 package com.example.bean_demo.config;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Description;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Scope;
 
+import com.example.bean_demo.beans.Person;
 import com.example.bean_demo.beans.Vehicle;
 import com.example.bean_demo.beans.Vehicle2;
 
@@ -74,5 +77,42 @@ public class ApplicationConfig {
     @Primary
     Vehicle2 bean_vehicle_2() {
         return new Vehicle2();
+    }
+
+    // @Bean(name = ...) sets the lookup name explicitly.
+    // @Description records metadata about the bean. The new Person starts with
+    // its name and vehicle fields set to null.
+    @Bean(name = "person_bean_plain")
+    @Description("A plain Person bean with no explicit configuration")
+    Person person_bean_plain() {
+        var person = new Person();
+        return person;
+    }
+
+    // @Qualifier selects prototype_vehicle. Spring creates a fresh Vehicle when
+    // it constructs this singleton Person, which keeps that same Vehicle.
+    //
+    // This is the only @Primary Person bean, so context.getBean(Person.class)
+    // returns it.
+    @Bean(name = "person_bean_with_prototype_vehicle")
+    @Primary
+    @Description("A Person bean wired with the prototype Vehicle")
+    Person person_bean_with_prototype_vehicle(
+            @Qualifier("prototype_vehicle") Vehicle vehicle) {
+        var person = new Person();
+        person.setVehicle(vehicle);
+        return person;
+    }
+
+    // With @Configuration's default proxying, Spring intercepts the call to
+    // prototype_vehicle() and looks up the bean in the container. The prototype
+    // scope gives this singleton Person its own Vehicle when Spring creates it.
+    @Bean(name = "person_bean_with_prototype_vehicle_direct_call")
+    @Description("A Person bean wired with the prototype Vehicle through a direct bean method call")
+    Person person_bean_with_prototype_vehicle_direct_call() {
+        var person = new Person();
+        var vehicle = prototype_vehicle();
+        person.setVehicle(vehicle);
+        return person;
     }
 }
