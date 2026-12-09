@@ -1,0 +1,165 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #202b25;
+    background: #faf9f4;
+    --accent: #225340;
+    --muted: #526058;
+    --line: #d4d9ce;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.55;
+}
+
+main {
+    width: min(100% - 3rem, 64rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) 0 3rem;
+}
+
+header {
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid var(--accent);
+}
+
+h1, h2, p, pre, dl, dd {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+}
+
+header p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+}
+
+.example {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(1.25rem, 5vw, 4rem);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.example h2 {
+    font-size: 1.4rem;
+    letter-spacing: -0.025em;
+}
+
+.example h2 + p {
+    margin: 0.25rem 0 0.65rem;
+    color: var(--muted);
+}
+
+a {
+    color: var(--accent);
+    font-weight: 650;
+    text-underline-offset: 0.18em;
+}
+
+code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.9em;
+}
+
+pre {
+    padding: 0.8rem 1rem;
+    background: #eef0e8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+    color: var(--muted);
+}
+
+.result strong {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+form {
+    margin: 1rem 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 650;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+input, button {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.3rem;
+    font: inherit;
+}
+
+input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    background: #fff;
+    color: inherit;
+}
+
+button {
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+button:hover {
+    background: #173b2d;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    background: #1c4434;
+    color: #fff;
+}
+
+.comparison dt {
+    font-size: 0.82rem;
+    color: #dbebde;
+}
+
+.comparison dd {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+    .example {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

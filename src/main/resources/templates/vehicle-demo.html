@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehicle Bean Demo</title>
+    <link rel="stylesheet" th:href="@{/vehicle-demo.css}">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Vehicle Bean Demo</h1>
+        <p>See how Java classes receive a shared <code>Vehicle</code> or ask Spring for a fresh one.</p>
+    </header>
+
+    <section class="example" aria-labelledby="passed-title">
+        <div>
+            <h2 id="passed-title">Pass a vehicle</h2>
+            <p>A static utility reads the <code>Vehicle</code> passed to it as an argument.</p>
+            <a th:href="@{/api/vehicles/passed}">View JSON</a>
+        </div>
+        <div>
+            <pre><code>VehicleUtil.readName(sharedVehicle)</code></pre>
+            <p class="result">Vehicle name <strong th:text="${passedVehicle.name()}">Tesla</strong></p>
+        </div>
+    </section>
+
+    <section class="example" aria-labelledby="injected-title">
+        <div>
+            <h2 id="injected-title">Inject a vehicle</h2>
+            <p>Spring passes the same shared <code>Vehicle</code> into the printer's constructor.</p>
+            <a th:href="@{/api/vehicles/injected}">View JSON</a>
+        </div>
+        <div>
+            <pre><code>printer.readName()</code></pre>
+            <p class="result">Vehicle name <strong th:text="${injectedVehicle.name()}">Tesla</strong></p>
+        </div>
+    </section>
+
+    <section id="prototype" class="example" aria-labelledby="prototype-title">
+        <div>
+            <h2 id="prototype-title">Create fresh vehicles</h2>
+            <p>The factory uses an <code>ObjectProvider</code> to get a new prototype bean each time.</p>
+            <a th:href="@{/api/vehicles/prototype(name=${prototype.firstName()})}">View JSON</a>
+        </div>
+        <div>
+            <pre><code>var first = factory.createVehicle();
+var second = factory.createVehicle();
+first.setName(name);</code></pre>
+            <form method="get" th:action="@{/} + '#prototype'">
+                <label for="name">New name for the first vehicle</label>
+                <div class="form-row">
+                    <input id="name" name="name" type="text" th:value="${prototype.firstName()}" required>
+                    <button type="submit">Run comparison</button>
+                </div>
+            </form>
+            <dl class="comparison">
+                <div>
+                    <dt>First vehicle</dt>
+                    <dd th:text="${prototype.firstName()}">Audi</dd>
+                </div>
+                <div>
+                    <dt>Second vehicle</dt>
+                    <dd th:text="${prototype.secondName()}">Tesla</dd>
+                </div>
+                <div>
+                    <dt>Same object?</dt>
+                    <dd th:text="${prototype.sameInstance() ? 'Yes' : 'No'}">No</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+</main>
+</body>
+</html>
