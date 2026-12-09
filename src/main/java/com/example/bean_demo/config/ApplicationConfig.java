@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Description;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Scope;
 
+import com.example.bean_demo.beans.Engine;
 import com.example.bean_demo.beans.Person;
 import com.example.bean_demo.beans.Vehicle;
 import com.example.bean_demo.beans.Vehicle2;
@@ -114,5 +115,10 @@ public class ApplicationConfig {
         var vehicle = prototype_vehicle();
         person.setVehicle(vehicle);
         return person;
+    }
+
+    @Bean
+    Engine bean_engine() {
+        return new Engine();
     }
 }

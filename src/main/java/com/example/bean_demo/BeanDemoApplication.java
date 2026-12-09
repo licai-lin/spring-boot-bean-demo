@@ -4,6 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.example.bean_demo.beans.Vehicle;
+import com.example.bean_demo.components.SpaceCar;
 
 // This annotation tells Spring Boot to configure the app and scan this package
 // and its subpackages for Spring components, including ApplicationConfig.
@@ -40,11 +41,18 @@ public class BeanDemoApplication {
 		var beanVehicleRef2 = context.getBean(Vehicle.class);
 		System.out.println("my vehicle name is (NOT default value): " + beanVehicleRef2.getName());
 
-		var beanVehicleRef3_byName = context.getBean("bean_vehicle", Vehicle.class); 
-	
-		// Looking up the bean by name returns the same shared Vehicle, so its name is still "Tesla 2".
+		var beanVehicleRef3_byName = context.getBean("bean_vehicle", Vehicle.class);
+
+		// Looking up the bean by name returns the same shared Vehicle, so its name is
+		// still "Tesla 2".
 		System.out.println("my vehicle name is (NOT default value): " + beanVehicleRef3_byName.getName());
 
+		// Spring discovers SpaceCar through @Component, registers it as "space_car",
+		// and injects the Engine bean from ApplicationConfig. Look up the bean by
+		// name and expected type, then call drive() to start its engine and print
+		// "SpaceCar is driving".
+		var spaceCar = context.getBean("space_car", SpaceCar.class);
+		spaceCar.drive();
 
 	}
 
