@@ -16,18 +16,28 @@ public class ApplicationConfig {
     // where you have access to its application context. In BeanDemoApplication,
     // SpringApplication.run(...) returns that context.
 
-    // @Bean tells Spring to call this method and manage the object it returns.
-    // Spring uses the method name as the bean name by default. Pass the name
-    // and the expected type to getBean() to retrieve the Vehicle.
+    // @Bean registers a bean using the method name by default. An explicit name
+    // in getBean() selects the bean registered by the matching @Bean method.
+    // The bean's scope determines when Spring runs that method and whether it
+    // reuses the returned Vehicle.
     // Vehicle vehicle = context.getBean("bean_vehicle", Vehicle.class);
-    // @Primary makes this the default Vehicle when Spring looks it up by type.
+    //
+    // @Primary makes bean_vehicle the default for a lookup of a single Vehicle by type.
+    // For example, context.getBean(Vehicle.class) returns bean_vehicle when both
+    // bean_vehicle and prototype_vehicle match.
+    //
+    // Singleton scope decides how many instances Spring creates. Omitting @Scope
+    // is equivalent to writing @Scope(ConfigurableBeanFactory.SCOPE_SINGLETON).
+    // Spring runs bean_vehicle() once per application context, normally at startup,
+    // and returns the same Vehicle on each lookup.
     @Bean
     @Primary
     Vehicle bean_vehicle() {
         return createDefaultVehicle();
     }
 
-    // Prototype scope creates a fresh Vehicle on each lookup.
+    // With prototype scope, Spring runs prototype_vehicle() on each lookup
+    // and returns a fresh Vehicle.
     // Vehicle fresh = context.getBean("prototype_vehicle", Vehicle.class);
     @Bean
     @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
