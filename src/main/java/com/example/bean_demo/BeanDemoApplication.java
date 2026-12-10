@@ -3,7 +3,9 @@ package com.example.bean_demo;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import com.example.bean_demo.beans.Driver;
 import com.example.bean_demo.beans.Vehicle;
+import com.example.bean_demo.components.GrabDriver;
 import com.example.bean_demo.components.SpaceCar;
 
 // This annotation tells Spring Boot to configure the app and scan this package
@@ -53,6 +55,21 @@ public class BeanDemoApplication {
 		// "SpaceCar is driving".
 		var spaceCar = context.getBean("space_car", SpaceCar.class);
 		spaceCar.drive();
+
+		// Look up the shared GrabDriver bean by name and expected type.
+		// Spring has already injected the junior driver, so the first message shows "junior".
+		var grabDriver = context.getBean("grab_driver", GrabDriver.class);
+		System.out.println("I am a " + grabDriver.getDriver().getGrade() + " driver.");
+
+		// Look up the senior Driver bean and assign it to the same GrabDriver instance.
+		grabDriver.setDriver(context.getBean("bean_driver_senior", Driver.class));
+
+		// Read the assigned driver's grade again. It now prints "senior".
+		System.out.println("I am a " + grabDriver.getDriver().getGrade() + " driver.");
+
+
+		// startRide() prints the current assignment and calls the car's drive() method.
+		grabDriver.startRide();
 
 	}
 

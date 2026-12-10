@@ -7,8 +7,8 @@ import lombok.Setter;
 @Setter
 public class Person {
 
-    private String name;
-    private Vehicle vehicle;
+    protected String name;
+    protected Vehicle vehicle;
 
     
 }

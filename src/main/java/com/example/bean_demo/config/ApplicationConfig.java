@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Description;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Scope;
 
+import com.example.bean_demo.beans.Driver;
 import com.example.bean_demo.beans.Engine;
 import com.example.bean_demo.beans.Person;
 import com.example.bean_demo.beans.Vehicle;
@@ -120,5 +121,20 @@ public class ApplicationConfig {
     @Bean
     Engine bean_engine() {
         return new Engine();
+    }
+
+    @Bean(name = "bean_driver_junior")
+    @Primary
+    Driver bean_driver_junior() {
+        var driver = new Driver();
+        driver.setGrade("junior");
+        return driver;
+    }
+
+    @Bean(name = "bean_driver_senior")
+    Driver bean_driver_senior() {
+        var driver = new Driver();
+        driver.setGrade("senior");
+        return driver;
     }
 }
